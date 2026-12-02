@@ -42,6 +42,17 @@ describe('fingerprintCacheDir', () => {
     expect(a).toMatch(/^[a-f0-9]{64}$/);
   });
 
+  it('is stable when the same tree has a different root path', () => {
+    const first = mkTmp();
+    const second = mkTmp();
+    for (const dir of [first, second]) {
+      fs.mkdirSync(path.join(dir, 'a'));
+      fs.writeFileSync(path.join(dir, 'a', 'x.txt'), 'hello');
+    }
+
+    expect(fingerprintCacheDir(first)).toBe(fingerprintCacheDir(second));
+  });
+
   it('changes when file content changes', () => {
     const dir = mkTmp();
     fs.writeFileSync(path.join(dir, 'f'), 'v1');

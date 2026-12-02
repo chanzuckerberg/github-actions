@@ -22,7 +22,8 @@ export function fingerprintCacheDir(dir: string): string {
   for (const f of files) {
     const buf = fs.readFileSync(f);
     const h = crypto.createHash('sha256').update(buf).digest('hex');
-    lines.push(`${h}  ${f}`);
+    const relativePath = path.relative(dir, f).split(path.sep).join('/');
+    lines.push(`${h}  ${relativePath}`);
   }
   const combined = `${lines.join('\n')}\n`;
   return crypto.createHash('sha256').update(combined, 'utf8').digest('hex');
