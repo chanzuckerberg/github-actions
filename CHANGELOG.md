@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.43.1](https://github.com/chanzuckerberg/github-actions/compare/v6.43.0...v6.43.1) (2026-12-02)
+
+
+### Performance
+
+* **terragrunt-provider-cache:** skip redundant uploads ([#687](https://github.com/chanzuckerberg/github-actions/issues/687)) ([5853e37](https://github.com/chanzuckerberg/github-actions/commit/5853e37aa6d37f9079b1351a24cc666dcef2a9d4))
+
 ## [6.43.0](https://github.com/chanzuckerberg/github-actions/compare/v6.42.4...v6.43.0) (2026-11-20)
 
 

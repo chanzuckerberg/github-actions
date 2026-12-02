@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/chanzuckerberg/github-actions/compare/terragrunt-provider-cache-v0.2.4...terragrunt-provider-cache-v0.2.5) (2026-12-02)
+
+
+### Performance
+
+* **terragrunt-provider-cache:** skip redundant uploads ([#687](https://github.com/chanzuckerberg/github-actions/issues/687)) ([5853e37](https://github.com/chanzuckerberg/github-actions/commit/5853e37aa6d37f9079b1351a24cc666dcef2a9d4))
+
 ## [0.2.4](https://github.com/chanzuckerberg/github-actions/compare/terragrunt-provider-cache-v0.2.3...terragrunt-provider-cache-v0.2.4) (2026-10-22)
 
 
