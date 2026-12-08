@@ -35,12 +35,6 @@
 		".github/actions/docker-build-push": {
 			"package-name": "docker-build-push"
 		},
-		".github/actions/install-happy": {
-			"package-name": "install-happy"
-		},
-		".github/actions/deploy-happy-stack": {
-			"package-name": "deploy-happy-stack"
-		},
 		".github/actions/get-github-ref-names": {
 			"package-name": "get-github-ref-names"
 		},
@@ -49,15 +43,6 @@
 		},
 		".github/actions/jira-validate-reference": {
 			"package-name": "jira-validate-reference"
-		},
-		".github/actions/latest-successful-deployment": {
-			"package-name": "latest-successful-deployment"
-		},
-		".github/actions/retag-happy": {
-			"package-name": "retag-happy"
-		},
-		".github/actions/happy-cleanup": {
-			"package-name": "happy-cleanup"
 		},
 		".github/actions/release-please-semvar": {
 			"package-name": "release-please-semvar"
