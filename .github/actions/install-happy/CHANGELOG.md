@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/chanzuckerberg/github-actions/compare/install-happy-v1.8.1...install-happy-v1.8.2) (2026-12-08)
+
+
+### BugFixes
+
+* pin hashicorp/setup-terraform to a commit SHA ([#694](https://github.com/chanzuckerberg/github-actions/issues/694)) ([c3d0a25](https://github.com/chanzuckerberg/github-actions/commit/c3d0a25972dcc9af93c4c3a4537e881f631fe8c9))
+
 ## [1.8.1](https://github.com/chanzuckerberg/github-actions/compare/install-happy-v1.8.0...install-happy-v1.8.1) (2026-10-22)
 
 
