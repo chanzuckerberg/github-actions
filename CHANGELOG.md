@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.43.2](https://github.com/chanzuckerberg/github-actions/compare/v6.43.1...v6.43.2) (2026-12-08)
+
+
+### BugFixes
+
+* pin hashicorp/setup-terraform to a commit SHA ([#694](https://github.com/chanzuckerberg/github-actions/issues/694)) ([c3d0a25](https://github.com/chanzuckerberg/github-actions/commit/c3d0a25972dcc9af93c4c3a4537e881f631fe8c9))
+
 ## [6.43.1](https://github.com/chanzuckerberg/github-actions/compare/v6.43.0...v6.43.1) (2026-12-02)
 
 
