@@ -40,5 +40,4 @@ Floating tags such as `v6` and `v6.42` move to the newest matching release.
 - [codeowners-approval-check](https://github.com/chanzuckerberg/github-actions/tree/main/.github/actions/codeowners-approval-check)
 - [conventional-commits](https://github.com/chanzuckerberg/github-actions/tree/main/.github/actions/conventional-commits)
 - [docker-build-push](https://github.com/chanzuckerberg/github-actions/tree/main/.github/actions/docker-build-push)
-- [happy-cleanup](https://github.com/chanzuckerberg/github-actions/tree/main/.github/actions/happy-cleanup)
 - [release-please-semvar](https://github.com/chanzuckerberg/github-actions/tree/main/.github/actions/release-please-semvar)
