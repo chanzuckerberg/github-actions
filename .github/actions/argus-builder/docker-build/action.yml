@@ -45,9 +45,10 @@ inputs:
     required: true
   private_repositories:
     description: >-
-      Repository names (without owner), comma or newline delimited, that the
-      build needs to read. When set, a read-only token limited to these
-      repositories is passed to the build as the BuildKit secret
+      Repository names or owner/name slugs, comma or newline delimited, that
+      the build needs to read. Bare names use the calling repository owner.
+      All entries must resolve to one owner. When set, a read-only token
+      limited to these repositories is passed to the build as the BuildKit secret
       private_repositories_github_token.
     required: false
     default: ""
@@ -102,6 +103,50 @@ runs:
       with:
         app-id: ${{ inputs.github_app_id }}
         private-key: ${{ inputs.github_private_key }}
+    - name: Normalize private repositories
+      id: private_repositories
+      if: inputs.private_repositories != ''
+      shell: bash
+      env:
+        DEFAULT_OWNER: ${{ github.repository_owner }}
+        PRIVATE_REPOSITORIES: ${{ inputs.private_repositories }}
+      run: |
+        owner=""
+        repositories=()
+        while IFS= read -r entry; do
+          entry="${entry#"${entry%%[![:space:]]*}"}"
+          entry="${entry%"${entry##*[![:space:]]}"}"
+          [[ -z "${entry}" ]] && continue
+
+          entry_owner="${DEFAULT_OWNER}"
+          repository="${entry}"
+          if [[ "${entry}" == */* ]]; then
+            if [[ ! "${entry}" =~ ^([^/]+)/([^/]+)$ ]]; then
+              echo "::error::private repository must be a name or owner/name slug: ${entry}"
+              exit 1
+            fi
+            entry_owner="${BASH_REMATCH[1]}"
+            repository="${BASH_REMATCH[2]}"
+          fi
+          if [[ ! "${entry_owner}" =~ ^[A-Za-z0-9_.-]+$ || ! "${repository}" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+            echo "::error::invalid private repository: ${entry}"
+            exit 1
+          fi
+          if [[ -n "${owner}" && "${owner}" != "${entry_owner}" ]]; then
+            echo "::error::private repositories must resolve to one owner: ${owner}, ${entry_owner}"
+            exit 1
+          fi
+          owner="${entry_owner}"
+          repositories+=("${repository}")
+        done < <(printf '%s\n' "${PRIVATE_REPOSITORIES}" | tr ',' '\n')
+
+        if [[ ${#repositories[@]} -eq 0 ]]; then
+          echo "::error::private_repositories did not contain a repository"
+          exit 1
+        fi
+        repositories_csv="$(IFS=,; echo "${repositories[*]}")"
+        echo "owner=${owner}" >> "${GITHUB_OUTPUT}"
+        echo "repositories=${repositories_csv}" >> "${GITHUB_OUTPUT}"
     - name: Generate read-only token for private repositories
       id: private_repositories_token
       if: inputs.private_repositories != ''
@@ -109,8 +154,8 @@ runs:
       with:
         app-id: ${{ inputs.github_app_id }}
         private-key: ${{ inputs.github_private_key }}
-        owner: ${{ github.repository_owner }}
-        repositories: ${{ inputs.private_repositories }}
+        owner: ${{ steps.private_repositories.outputs.owner }}
+        repositories: ${{ steps.private_repositories.outputs.repositories }}
         permission-contents: read
     - name: Stage the private repositories token
       id: private_repositories_secret
