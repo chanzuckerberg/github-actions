@@ -47,7 +47,8 @@ inputs:
     description: >-
       Repository names (without owner), comma or newline delimited, that the
       build needs to read. When set, a read-only token limited to these
-      repositories is passed to the build as the BuildKit secret github_token.
+      repositories is passed to the build as the BuildKit secret
+      private_repositories_github_token.
     required: false
     default: ""
   clean_checkout:
@@ -119,7 +120,7 @@ runs:
         PRIVATE_REPOSITORIES_TOKEN: ${{ steps.private_repositories_token.outputs.token }}
       run: |
         umask 077
-        token_path="${RUNNER_TEMP}/github_token"
+        token_path="${RUNNER_TEMP}/private_repositories_github_token"
         printf '%s' "${PRIVATE_REPOSITORIES_TOKEN}" > "${token_path}"
         echo "path=${token_path}" >> "${GITHUB_OUTPUT}"
     - uses: actions/checkout@v6
@@ -195,7 +196,7 @@ runs:
           ${{ inputs.build_args }}
         secret-files: |
           ${{ inputs.secret_files }}
-          ${{ steps.private_repositories_secret.outputs.path && format('github_token={0}', steps.private_repositories_secret.outputs.path) || '' }}
+          ${{ steps.private_repositories_secret.outputs.path && format('private_repositories_github_token={0}', steps.private_repositories_secret.outputs.path) || '' }}
         load: "false"
         extra_cache_branches: ${{ steps.release-please-branches.outputs.RELEASE_PLEASE_BRANCHES }}
         compression: ${{ inputs.compression }}
