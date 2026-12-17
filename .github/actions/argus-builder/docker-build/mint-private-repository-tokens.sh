@@ -26,7 +26,14 @@ while IFS= read -r _entry; do
     _owner="${BASH_REMATCH[1],,}"
     _repository="${BASH_REMATCH[2]}"
   fi
-  if [[ ! "${_owner}" =~ ^[A-Za-z0-9_.-]+$ || ! "${_repository}" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+  if [[ ! "${_owner}" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$ ]]; then
+    echo "::error::invalid GitHub repository owner: ${_owner}"
+    exit 1
+  fi
+  if [[ ! "${_repository}" =~ ^[A-Za-z0-9_.-]+$ \
+    || "${_repository}" == "." \
+    || "${_repository}" == ".." \
+    || ${#_repository} -gt 100 ]]; then
     echo "::error::invalid private repository: ${_entry}"
     exit 1
   fi
