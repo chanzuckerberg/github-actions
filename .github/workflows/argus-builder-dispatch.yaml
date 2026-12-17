@@ -193,6 +193,7 @@ jobs:
           platform: ${{ matrix.image.platform }}
           build_args: ${{ matrix.image.build_args }}
           secret_files: ${{ steps.secrets.outputs.secret_files }}
+          private_repositories: ${{ matrix.image.private_repositories }}
           image_tag: ${{ matrix.image.tag }}
           additional_tags: ${{ matrix.image.additional_tags }}
           # trigger_sha is the commit the resolve job pinned and derived
