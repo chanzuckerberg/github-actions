@@ -118,15 +118,6 @@ jobs:
         with:
           script: |
             core.info(`Image to build: ${{ toJson(matrix.image) }}`);
-      - name: Mint private repository tokens
-        id: private_repositories
-        if: matrix.image.private_repositories != ''
-        uses: chanzuckerberg/github-actions/.github/actions/argus-builder/private-repository-tokens@v6
-        with:
-          private_repositories: ${{ matrix.image.private_repositories }}
-          default_owner: ${{ github.repository_owner }}
-          github_app_id: ${{ secrets.GH_ACTIONS_HELPER_APP_ID }}
-          github_private_key: ${{ secrets.GH_ACTIONS_HELPER_PK }}
       - uses: chanzuckerberg/github-actions/.github/actions/argus-builder/docker-build@v6
         if: matrix.image.should_build == true
         with:
@@ -135,9 +126,8 @@ jobs:
           context: ${{ matrix.image.context }}
           platform: ${{ matrix.image.platform }}
           build_args: ${{ matrix.image.build_args }}
-          secret_files: |
-            ${{ matrix.image.secret_files }}
-            ${{ steps.private_repositories.outputs.secret_files }}
+          secret_files: ${{ matrix.image.secret_files }}
+          private_repositories: ${{ matrix.image.private_repositories }}
           image_tag: |
             ${{ needs.prep.outputs.image_tag }}
             ${{ contains(inputs.envs, 'prod') && format('prod-{0}', needs.prep.outputs.image_tag) || '' }}

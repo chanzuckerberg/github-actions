@@ -43,6 +43,12 @@ inputs:
   github_private_key:
     description: "GitHub App private key"
     required: true
+  private_repositories:
+    description: >-
+      Repository names or owner/name slugs, comma or newline delimited, that
+      the build needs to read. Bare names use the calling repository owner.
+    required: false
+    default: ""
   clean_checkout:
     description: "Whether to clean the repository before checking out"
     required: false
@@ -94,6 +100,15 @@ runs:
       with:
         app-id: ${{ inputs.github_app_id }}
         private-key: ${{ inputs.github_private_key }}
+    - name: Mint private repository tokens
+      id: private_repositories
+      if: inputs.private_repositories != ''
+      uses: chanzuckerberg/github-actions/.github/actions/argus-builder/private-repository-tokens@v6
+      with:
+        private_repositories: ${{ inputs.private_repositories }}
+        default_owner: ${{ github.repository_owner }}
+        github_app_id: ${{ inputs.github_app_id }}
+        github_private_key: ${{ inputs.github_private_key }}
     - uses: actions/checkout@v6
       with:
         persist-credentials: false
@@ -167,6 +182,7 @@ runs:
           ${{ inputs.build_args }}
         secret-files: |
           ${{ inputs.secret_files }}
+          ${{ steps.private_repositories.outputs.secret_files }}
         load: "false"
         extra_cache_branches: ${{ steps.release-please-branches.outputs.RELEASE_PLEASE_BRANCHES }}
         compression: ${{ inputs.compression }}
