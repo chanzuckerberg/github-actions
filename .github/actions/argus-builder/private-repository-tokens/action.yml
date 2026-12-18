@@ -1,0 +1,31 @@
+name: argus-builder/private-repository-tokens
+description: >
+  Mints repository-scoped GitHub App installation tokens for private Docker
+  build dependencies, stages them as BuildKit secret files, and revokes them
+  after the job.
+
+inputs:
+  private_repositories:
+    description: Comma or newline-delimited repository names or owner/name slugs.
+    required: true
+  default_owner:
+    description: Owner applied to repository names without an explicit owner.
+    required: true
+  github_app_id:
+    description: GitHub App ID or client ID.
+    required: true
+  github_private_key:
+    description: GitHub App private key.
+    required: true
+
+outputs:
+  secret_files:
+    description: >
+      Newline-separated id=path pairs suitable for docker-build's secret_files
+      input. Secret IDs use private_repositories_github_token_<owner>.
+
+runs:
+  using: node24
+  main: dist/main/index.js
+  post: dist/post/index.js
+  post-if: always()

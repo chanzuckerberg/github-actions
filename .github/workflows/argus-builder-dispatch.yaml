@@ -184,6 +184,16 @@ jobs:
           image_name: ${{ matrix.image.name }}
           repo_name: ${{ github.event.repository.name }}
 
+      - name: Mint private repository tokens
+        id: private_repositories
+        if: matrix.image.private_repositories != ''
+        uses: chanzuckerberg/github-actions/.github/actions/argus-builder/private-repository-tokens@v6
+        with:
+          private_repositories: ${{ matrix.image.private_repositories }}
+          default_owner: ${{ github.repository_owner }}
+          github_app_id: ${{ secrets.GH_ACTIONS_HELPER_APP_ID }}
+          github_private_key: ${{ secrets.GH_ACTIONS_HELPER_PK }}
+
       - id: docker_build
         uses: chanzuckerberg/github-actions/.github/actions/argus-builder/docker-build@v6
         with:
@@ -192,8 +202,9 @@ jobs:
           context: ${{ matrix.image.context }}
           platform: ${{ matrix.image.platform }}
           build_args: ${{ matrix.image.build_args }}
-          secret_files: ${{ steps.secrets.outputs.secret_files }}
-          private_repositories: ${{ matrix.image.private_repositories }}
+          secret_files: |
+            ${{ steps.secrets.outputs.secret_files }}
+            ${{ steps.private_repositories.outputs.secret_files }}
           image_tag: ${{ matrix.image.tag }}
           additional_tags: ${{ matrix.image.additional_tags }}
           # trigger_sha is the commit the resolve job pinned and derived
