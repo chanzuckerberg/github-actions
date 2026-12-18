@@ -1,0 +1,34 @@
+name: argus-builder/private-repository-tokens
+description: >
+  Mints one short-lived, contents-read GitHub App installation token per
+  organization for the given private repositories and writes each token to a
+  temp file for use as a BuildKit secret. The action's post step revokes
+  every minted token and deletes its file when the job ends, including when
+  minting failed partway.
+
+inputs:
+  private_repositories:
+    description: >
+      Repository names or owner/name slugs, comma or newline delimited, that
+      the build needs to read. Bare names use the calling repository owner.
+      When set, one read-only token per owner is limited to that owner's
+      listed repositories and written to a file named after the BuildKit
+      secret private_repositories_github_token_<owner>.
+    required: true
+  github_app_id:
+    description: "GitHub App ID"
+    required: true
+  github_private_key:
+    description: "GitHub App private key"
+    required: true
+
+outputs:
+  secret_files:
+    description: >
+      Newline-separated id=path pairs for every minted token file, ready to
+      pass as the secret_files input to docker-build.
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
+  post: 'dist/post/index.js'

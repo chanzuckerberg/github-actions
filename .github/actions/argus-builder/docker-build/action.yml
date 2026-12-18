@@ -103,16 +103,16 @@ runs:
       with:
         app-id: ${{ inputs.github_app_id }}
         private-key: ${{ inputs.github_private_key }}
+    # The tokens action's post step revokes every minted token and deletes
+    # its file at job end, including when minting or the build failed.
     - name: Mint private repository tokens
       id: private_repositories_secret
       if: inputs.private_repositories != ''
-      shell: bash
-      env:
-        DEFAULT_OWNER: ${{ github.repository_owner }}
-        PRIVATE_REPOSITORIES: ${{ inputs.private_repositories }}
-        GITHUB_APP_ID: ${{ inputs.github_app_id }}
-        GITHUB_PRIVATE_KEY: ${{ inputs.github_private_key }}
-      run: bash "${GITHUB_ACTION_PATH}/mint-private-repository-tokens.sh"
+      uses: chanzuckerberg/github-actions/.github/actions/argus-builder/private-repository-tokens@v6
+      with:
+        private_repositories: ${{ inputs.private_repositories }}
+        github_app_id: ${{ inputs.github_app_id }}
+        github_private_key: ${{ inputs.github_private_key }}
     - uses: actions/checkout@v6
       with:
         persist-credentials: false
@@ -192,27 +192,6 @@ runs:
         compression: ${{ inputs.compression }}
         compression_level: ${{ inputs.compression_level }}
         force_compression: ${{ inputs.force_compression }}
-    - name: Remove private repository tokens
-      if: always() && steps.private_repositories_secret.outputs.token_paths != ''
-      shell: bash
-      env:
-        TOKEN_PATHS: ${{ steps.private_repositories_secret.outputs.token_paths }}
-      run: |
-        while IFS= read -r token_path; do
-          [[ -z "${token_path}" ]] && continue
-          if [[ -f "${token_path}" ]]; then
-            token="$(cat "${token_path}")"
-            if ! curl -fsS \
-              --request DELETE \
-              --header "Accept: application/vnd.github+json" \
-              --header "Authorization: Bearer ${token}" \
-              --header "X-GitHub-Api-Version: 2022-11-28" \
-              "${GITHUB_API_URL:-https://api.github.com}/installation/token"; then
-              echo "::warning::Could not revoke private repository token from ${token_path}"
-            fi
-          fi
-          rm -f "${token_path}"
-        done <<< "${TOKEN_PATHS}"
     - name: Job summary
       uses: actions/github-script@v9
       env:
