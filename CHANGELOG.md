@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.44.0](https://github.com/chanzuckerberg/github-actions/compare/v6.43.2...v6.44.0) (2026-12-18)
+
+
+### Features
+
+* pass private repositories to Argus builder ([#697](https://github.com/chanzuckerberg/github-actions/issues/697)) ([80d3f92](https://github.com/chanzuckerberg/github-actions/commit/80d3f924ea39be0da0068e4c6c95b32f5173ec38))
+
 ## [6.43.2](https://github.com/chanzuckerberg/github-actions/compare/v6.43.1...v6.43.2) (2026-12-08)
 
 
