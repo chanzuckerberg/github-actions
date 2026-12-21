@@ -31,7 +31,7 @@ runs:
       uses: actions/create-github-app-token@v3
       id: generate_token
       with:
-        app-id: ${{ inputs.github_app_id }}
+        client-id: ${{ inputs.github_app_id }}
         private-key: ${{ inputs.github_private_key }}
 
     - name: Get GitHub App User ID
