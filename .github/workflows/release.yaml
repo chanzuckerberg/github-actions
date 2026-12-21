@@ -12,7 +12,7 @@ jobs:
         uses: actions/create-github-app-token@v3
         id: generate_token
         with:
-          app-id: ${{ secrets.GH_ACTIONS_HELPER_APP_ID }}
+          client-id: ${{ secrets.GH_ACTIONS_HELPER_APP_ID }}
           private-key: ${{ secrets.GH_ACTIONS_HELPER_PK }}
       - uses: actions/checkout@v7
       - uses: ./.github/actions/release-please-semvar
