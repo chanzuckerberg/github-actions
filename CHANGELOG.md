@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.44.1](https://github.com/chanzuckerberg/github-actions/compare/v6.44.0...v6.44.1) (2026-12-21)
+
+
+### Misc
+
+* use client-id instead of deprecated app-id in create-github-app-token callers ([#701](https://github.com/chanzuckerberg/github-actions/issues/701)) ([7c162c0](https://github.com/chanzuckerberg/github-actions/commit/7c162c008a681ef94230febb155af7bc7fabbdda))
+
 ## [6.44.0](https://github.com/chanzuckerberg/github-actions/compare/v6.43.2...v6.44.0) (2026-12-18)
 
 
